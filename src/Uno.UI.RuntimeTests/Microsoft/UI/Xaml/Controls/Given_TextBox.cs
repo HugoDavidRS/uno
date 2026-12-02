@@ -46,6 +46,7 @@ using CorePhysicalKeyStatus = Windows.UI.Core.CorePhysicalKeyStatus;
 namespace Uno.UI.RuntimeTests.Tests.Windows_UI_Xaml_Controls
 {
 	[TestClass]
+	[PlatformSensitive]
 	[RunsOnUIThread]
 	public partial class Given_TextBox
 	{
