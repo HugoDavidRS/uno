@@ -4,7 +4,7 @@ parameters:
 
 jobs:
 - job: Skia_Android_NativeAOT_Tests_Build
-  displayName: 'Build Skia Android+NativeAOT Samples App'
+  displayName: 'Build Samples App'
   timeoutInMinutes: 60
   cancelTimeoutInMinutes: 0
 
