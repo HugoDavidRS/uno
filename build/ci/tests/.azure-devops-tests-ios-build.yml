@@ -60,7 +60,7 @@ jobs:
     ${{ if parameters.nativeAot }}:
       displayName: Build iOS (NativeAOT) Skia Head
     ${{ else }}:
-      displayName: Build iOS Skia Head
+      displayName: Build iOS (ReadyToRun) Skia Head
     env:
       UNO_IOS_NATIVEAOT: ${{ lower(parameters.nativeAot) }}
       BUILD_SOURCESDIRECTORY: "$(build.sourcesdirectory)"
