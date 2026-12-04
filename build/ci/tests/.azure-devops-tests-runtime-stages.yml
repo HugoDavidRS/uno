@@ -174,7 +174,7 @@ stages:
       condition: "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))"
 
 - stage: runtime_tests_skia_ios_nativeaot
-  displayName: Tests - iOS+NativeAOT
+  displayName: Tests - iOS (NativeAOT)
   # Builds from source and never consumes native-assets-macos, so it need not wait for that stage.
   dependsOn:
     - Setup

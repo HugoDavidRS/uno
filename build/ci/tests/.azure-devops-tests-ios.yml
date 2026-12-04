@@ -37,7 +37,7 @@ jobs:
     ${{ if eq(parameters.runtimeFlavor, '') }}:
       TestRunName: 'iOS ${{ parameters.renderer }} Runtime Tests'
     ${{ else }}:
-      TestRunName: 'iOS+${{ parameters.runtimeFlavor }} ${{ parameters.renderer }} Runtime Tests'
+      TestRunName: 'iOS (${{ parameters.runtimeFlavor }}) ${{ parameters.renderer }} Runtime Tests'
     JobTimeoutInMinutes: 90
     vmImage: ${{ parameters.vmMacImage }}
     UITEST_SNAPSHOTS_ONLY: false

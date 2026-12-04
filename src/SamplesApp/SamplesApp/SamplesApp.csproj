@@ -456,7 +456,7 @@
 		<UseInterpreter>true</UseInterpreter>
 		<MtouchInterpreter>all</MtouchInterpreter>
 	</PropertyGroup>
-	<!-- The iOS+NativeAOT CI stage builds with -p:SkiaPublishAot=true. -->
+	<!-- The iOS (NativeAOT) CI stage builds with -p:SkiaPublishAot=true. -->
 	<PropertyGroup Condition="'$(_Platform)' == 'ios' AND '$(SkiaPublishAot)' == 'true'">
 		<PublishAot>true</PublishAot>
 		<NoWarn>$(NoWarn);SYSLIB1045;IL2068;IL3000;IL3002;IL3050;IL3053</NoWarn>

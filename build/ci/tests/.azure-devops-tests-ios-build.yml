@@ -58,7 +58,7 @@ jobs:
       chmod +x $(build.sourcesdirectory)/build/test-scripts/skia-ios-uitest-build.sh
       TFM="$(netCurrentTargetFramework)-ios" $(build.sourcesdirectory)/build/test-scripts/skia-ios-uitest-build.sh
     ${{ if parameters.nativeAot }}:
-      displayName: Build iOS+NativeAOT Skia Head
+      displayName: Build iOS (NativeAOT) Skia Head
     ${{ else }}:
       displayName: Build iOS Skia Head
     env:
