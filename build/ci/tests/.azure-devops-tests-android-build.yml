@@ -30,7 +30,7 @@ jobs:
       UnoCheckParameters: '--preview-major --tfm $(netCurrentTargetFramework)-android'
 
   - powershell: dotnet publish src/SamplesApp/SamplesApp/SamplesApp.csproj -c Release -f $(netCurrentTargetFramework)-android -p:PublishReadyToRun=false -p:UnoTargetFrameworkOverride=$(netCurrentTargetFramework)-android -p:UNO_DISABLE_ANALYZERS_IN_SAMPLES=true /bl:$(build.artifactstagingdirectory)/logs/build-skia-android.binlog
-    displayName: Build Android Skia Head
+    displayName: Build Android (JIT) Skia Head
 
   - task: CopyFiles@2
     displayName: 'Copy Generated Android APK'

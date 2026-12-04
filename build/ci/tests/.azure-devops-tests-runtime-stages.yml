@@ -88,7 +88,7 @@ stages:
       browserSize: '1280x800'
 
 - stage: runtime_tests_skia_android
-  displayName: Tests - Android
+  displayName: Tests - Android (JIT)
   dependsOn:
     - Setup
 
