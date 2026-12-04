@@ -7,7 +7,6 @@ parameters:
   poolName: ''
   XAML_FLAVOR_BUILD: ''
   jobName: 'Skia_Tests_Build_iOS'
-  displayName: 'Build Samples App'
   # Builds the app with NativeAOT instead of the Mono interpreter.
   nativeAot: false
   artifactName: 'samplesapp-ios-skia'
@@ -17,7 +16,7 @@ parameters:
 jobs:
 
 - job: ${{ parameters.jobName }}
-  displayName: '${{ parameters.displayName }}'
+  displayName: 'Build Samples App'
   # 60 dates from when this stage built net10.0-ios, where the step runs a steady ~15 minutes.
   # On net11.0-ios it has been measured at 38 minutes median / 50 at p90 / 76 at worst, and has
   # both timed out and lost agents outright. Deliberately generous while we gather post-fix

@@ -190,7 +190,6 @@ stages:
       poolName: '${{ parameters.poolName }}'
       XAML_FLAVOR_BUILD: '${{ parameters.XAML_FLAVOR_BUILD }}'
       jobName: 'Skia_Tests_Build_iOS_NativeAOT'
-      displayName: 'Build Skia iOS+NativeAOT Samples App'
       nativeAot: true
       artifactName: 'samplesapp-ios-skia-nativeaot'
   - template: .azure-devops-tests-ios.yml
