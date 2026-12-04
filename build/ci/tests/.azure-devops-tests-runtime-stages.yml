@@ -93,13 +93,12 @@ stages:
     - Setup
 
   jobs:
-  # Pull requests test the NativeAOT APK instead (runtime_tests_skia_android_nativeaot), so this APK is built
-  # there only for the WebGPU lane.
+  # Master only: pull requests test the NativeAOT APK instead (runtime_tests_skia_android_nativeaot).
   - template: .azure-devops-tests-android-build.yml
     parameters:
       vmLinuxPool: '${{ parameters.vmLinuxPool }}'
       XAML_FLAVOR_BUILD: '${{ parameters.XAML_FLAVOR_BUILD }}'
-      condition: "and(succeeded(), or(ne(variables['Build.Reason'], 'PullRequest'), eq(stageDependencies.Setup.DetermineScope.outputs['SetScope.WebGpuTestsRequired'], 'true')))"
+      condition: "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))"
   - template: .azure-devops-tests-android.yml
     parameters:
       vmLinuxPool: '${{ parameters.vmLinuxPool }}'
@@ -115,8 +114,7 @@ stages:
       renderer: 'WebGPU'
       testResultLabel: '-webgpu'
       appExtras: '-e UNO_WEBGPU 1 -e UNO_WEBGPU_LOG warn'
-      # On pull requests only when they touch WebGPU or the test infrastructure (determine-test-scope.ps1).
-      condition: "and(succeeded(), or(ne(variables['Build.Reason'], 'PullRequest'), eq(stageDependencies.Setup.DetermineScope.outputs['SetScope.WebGpuTestsRequired'], 'true')))"
+      condition: "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))"
 
 - stage: runtime_tests_skia_android_nativeaot
   displayName: Tests - Android+NativeAOT
@@ -132,6 +130,20 @@ stages:
     parameters:
       vmLinuxPool: '${{ parameters.vmLinuxPool }}'
       XAML_FLAVOR_BUILD: '${{ parameters.XAML_FLAVOR_BUILD }}'
+
+  # The same APK on the WebGPU backend, on the emulator's software Vulkan (SwiftShader).
+  - template: .azure-devops-tests-android-nativeaot.yml
+    parameters:
+      vmLinuxPool: '${{ parameters.vmLinuxPool }}'
+      XAML_FLAVOR_BUILD: '${{ parameters.XAML_FLAVOR_BUILD }}'
+      jobName: 'Android_NativeAOT_WebGpu_Tests'
+      renderer: 'WebGPU'
+      testResultLabel: '-webgpu'
+      appExtras: '-e UNO_WEBGPU 1 -e UNO_WEBGPU_LOG warn'
+      # Revision 7 of the API 36 image fixed the guest Vulkan driver WebGPU runs on (#25655).
+      apiLevel: 36
+      # On pull requests only when they touch WebGPU or the test infrastructure (determine-test-scope.ps1).
+      condition: "and(succeeded(), or(ne(variables['Build.Reason'], 'PullRequest'), eq(stageDependencies.Setup.DetermineScope.outputs['SetScope.WebGpuTestsRequired'], 'true')))"
 
 - stage: runtime_tests_skia_ios
   displayName: Tests - iOS
