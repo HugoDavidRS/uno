@@ -1657,10 +1657,13 @@ namespace Microsoft.UI.Xaml
 			if (newIndex == _children.Count)
 			{
 				_children.Add(view);
+				Visual.Children.MoveToTop(view.Visual);
 			}
 			else
 			{
 				_children.Insert(newIndex, view);
+				// Children draw in collection order, so the visual follows the managed order (same as AddChild).
+				Visual.Children.MoveBelow(view.Visual, _children[newIndex + 1].Visual);
 			}
 
 			InvalidateMeasure();

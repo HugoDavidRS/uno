@@ -3,14 +3,54 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.UI;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Private.Infrastructure;
+using Uno.UI.RuntimeTests.Helpers;
 
 namespace Uno.UI.RuntimeTests.Tests.Windows_UI_Xaml_Controls;
 
 [TestClass]
 public class Given_UIElementCollection
 {
+	[TestMethod]
+	[RunsOnUIThread]
+	[GitHubWorkItem("https://github.com/unoplatform/uno/issues/27158")]
+	[DataRow(2, 0, "Green")] // Red, Green, Blue -> Blue, Red, Green
+	[DataRow(0, 2, "Red")] // Red, Green, Blue -> Green, Blue, Red
+	[DataRow(0, 1, "Blue")] // Red, Green, Blue -> Green, Red, Blue
+	public async Task When_Move_Then_Draw_Order_Follows(int from, int to, string expectedTop)
+	{
+		var grid = new Grid { Width = 100, Height = 100 };
+		foreach (var color in new[] { Colors.Red, Colors.Green, Colors.Blue })
+		{
+			grid.Children.Add(new Border { Background = new SolidColorBrush(color) });
+		}
+
+		await UITestHelper.Load(grid);
+
+		grid.Children.Move((uint)from, (uint)to);
+		await TestServices.WindowHelper.WaitForIdle();
+
+#if HAS_UNO
+		CollectionAssert.AreEqual(
+			grid.Children.Select(c => c.Visual).ToArray(),
+			grid.Visual.Children.Where(v => grid.Children.Any(c => c.Visual == v)).ToArray(),
+			"The visuals are not in the children order.");
+#endif
+
+		var expectedColor = expectedTop switch
+		{
+			"Red" => Colors.Red,
+			"Green" => Colors.Green,
+			_ => Colors.Blue,
+		};
+		var screenshot = await UITestHelper.ScreenShot(grid);
+		ImageAssert.HasColorAt(screenshot, 50, 50, expectedColor, tolerance: 10);
+	}
+
 	[TestMethod]
 	[RunsOnUIThread]
 	[DataRow(2, 0)]

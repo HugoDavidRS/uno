@@ -46,6 +46,14 @@ public partial class ContainerVisual : Visual
 			// already-clean added/removed visuals are reflected in the UI
 			CompositionTarget?.RequestNewFrame();
 
+			// A moved child keeps its place on screen but is drawn at another depth: repaint where it is.
+			if (e.Action is NotifyCollectionChangedAction.Move
+				&& CompositionTarget is { } moveTarget
+				&& e.NewItems?[0] is Visual movedVisual)
+			{
+				movedVisual.ContributeRemovalDamage(moveTarget);
+			}
+
 			if (e.Action is NotifyCollectionChangedAction.Remove or NotifyCollectionChangedAction.Reset
 				&& e.OldItems is not null)
 			{

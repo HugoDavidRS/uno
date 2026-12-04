@@ -67,6 +67,38 @@ namespace Microsoft.UI.Composition
 		}
 		partial void InsertBelowPartial(Visual newChild, Visual sibling);
 
+		// Moves a child so it is rendered right below the sibling. Unlike Remove + Insert, the child stays attached:
+		// its Parent is kept and its animations keep running.
+		internal void MoveBelow(Visual child, Visual sibling)
+		{
+			var oldIndex = RemoveForMove(child);
+			var newIndex = IndexOfSibling(sibling);
+			_visuals.Insert(newIndex, child);
+
+			CollectionChanged?.Invoke(this, new(NotifyCollectionChangedAction.Move, child, newIndex, oldIndex));
+		}
+
+		// Moves a child so it is rendered on top of all the others, keeping it attached (see MoveBelow).
+		internal void MoveToTop(Visual child)
+		{
+			var oldIndex = RemoveForMove(child);
+			_visuals.Add(child);
+
+			CollectionChanged?.Invoke(this, new(NotifyCollectionChangedAction.Move, child, _visuals.Count - 1, oldIndex));
+		}
+
+		private int RemoveForMove(Visual child)
+		{
+			var index = _visuals.IndexOf(child);
+			if (index < 0)
+			{
+				throw new ArgumentException("The child is not in this collection.", nameof(child));
+			}
+
+			_visuals.RemoveAt(index);
+			return index;
+		}
+
 		private int IndexOfSibling(Visual sibling)
 		{
 			var index = _visuals.IndexOf(sibling);
