@@ -6,17 +6,26 @@ parameters:
   xCodeRootBuild: ''
   poolName: ''
   XAML_FLAVOR_BUILD: ''
+  jobName: 'Skia_Tests_Build_iOS'
+  displayName: 'Build Samples App'
+  # Builds the app with NativeAOT instead of the Mono interpreter.
+  nativeAot: false
+  artifactName: 'samplesapp-ios-skia'
+  # Overrides the job's run condition, e.g. to skip the build on pull requests that run no test from it.
+  condition: ''
 
 jobs:
 
-- job: Skia_Tests_Build_iOS
-  displayName: 'Build Samples App'
+- job: ${{ parameters.jobName }}
+  displayName: '${{ parameters.displayName }}'
   # 60 dates from when this stage built net10.0-ios, where the step runs a steady ~15 minutes.
   # On net11.0-ios it has been measured at 38 minutes median / 50 at p90 / 76 at worst, and has
   # both timed out and lost agents outright. Deliberately generous while we gather post-fix
   # numbers now that the 2 GB R2R image is gone; expect to tighten this in a follow-up.
   timeoutInMinutes: 150
   cancelTimeoutInMinutes: 0
+  ${{ if ne(parameters.condition, '') }}:
+    condition: ${{ parameters.condition }}
 
   pool:
     name: 'GitHub-hosted Agents'
@@ -49,8 +58,12 @@ jobs:
   - bash: |
       chmod +x $(build.sourcesdirectory)/build/test-scripts/skia-ios-uitest-build.sh
       TFM="$(netCurrentTargetFramework)-ios" $(build.sourcesdirectory)/build/test-scripts/skia-ios-uitest-build.sh
-    displayName: Build iOS Skia Head
+    ${{ if parameters.nativeAot }}:
+      displayName: Build iOS+NativeAOT Skia Head
+    ${{ else }}:
+      displayName: Build iOS Skia Head
     env:
+      UNO_IOS_NATIVEAOT: ${{ lower(parameters.nativeAot) }}
       BUILD_SOURCESDIRECTORY: "$(build.sourcesdirectory)"
       BUILD_ARTIFACTSTAGINGDIRECTORY: "$(build.artifactstagingdirectory)"
       UNO_DISABLE_ANALYZERS_IN_SAMPLES: "true"
@@ -65,7 +78,7 @@ jobs:
       flattenFolders: false
 
   - pwsh: |
-      $artifactName = "samplesapp-ios-skia"
+      $artifactName = "${{ parameters.artifactName }}"
       if ([int]$env:SYSTEM_JOBATTEMPT -gt 1) { $artifactName += "-attempt$env:SYSTEM_JOBATTEMPT" }
       Write-Host "Publishing iOS Samples artifact: $artifactName"
       Write-Host "##vso[task.setvariable variable=SamplesAppArtifactName]$artifactName"
@@ -85,5 +98,5 @@ jobs:
     condition: always()
     inputs:
       PathtoPublish: $(build.artifactstagingdirectory)
-      ArtifactName: samplesapp-ios-skia-logs
+      ArtifactName: ${{ parameters.artifactName }}-logs
       ArtifactType: Container
