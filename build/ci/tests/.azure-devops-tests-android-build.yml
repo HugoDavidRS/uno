@@ -1,12 +1,16 @@
 parameters:
   vmLinuxPool: ''
   XAML_FLAVOR_BUILD: ''
+  # Overrides the job's run condition, e.g. to skip the build on pull requests that run no test from it.
+  condition: ''
 
 jobs:
 - job: Skia_Android_Tests_Build
   displayName: 'Build Samples App'
   timeoutInMinutes: 60
   cancelTimeoutInMinutes: 0
+  ${{ if ne(parameters.condition, '') }}:
+    condition: ${{ parameters.condition }}
 
   pool: ${{ parameters.vmLinuxPool }}
 

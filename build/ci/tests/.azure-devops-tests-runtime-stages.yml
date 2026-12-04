@@ -93,14 +93,18 @@ stages:
     - Setup
 
   jobs:
+  # Pull requests test the NativeAOT APK instead (runtime_tests_skia_android_nativeaot), so this APK is built
+  # there only for the WebGPU lane.
   - template: .azure-devops-tests-android-build.yml
     parameters:
       vmLinuxPool: '${{ parameters.vmLinuxPool }}'
       XAML_FLAVOR_BUILD: '${{ parameters.XAML_FLAVOR_BUILD }}'
+      condition: "and(succeeded(), or(ne(variables['Build.Reason'], 'PullRequest'), eq(stageDependencies.Setup.DetermineScope.outputs['SetScope.WebGpuTestsRequired'], 'true')))"
   - template: .azure-devops-tests-android.yml
     parameters:
       vmLinuxPool: '${{ parameters.vmLinuxPool }}'
       XAML_FLAVOR_BUILD: '${{ parameters.XAML_FLAVOR_BUILD }}'
+      condition: "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))"
 
   # The same APK on the WebGPU backend, on the emulator's software Vulkan (SwiftShader).
   - template: .azure-devops-tests-android.yml

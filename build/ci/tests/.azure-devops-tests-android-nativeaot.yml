@@ -11,7 +11,6 @@ jobs:
 
 - job: Android_NativeAOT_Tests
   displayName: 'Skia'
-  condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
   timeoutInMinutes: ${{ parameters.jobTimeoutInMinutes }}
   cancelTimeoutInMinutes: 0
   dependsOn: Skia_Android_NativeAOT_Tests_Build
