@@ -26,7 +26,7 @@ jobs:
       UnoCheckParameters: '--preview-major --tfm $(netCurrentTargetFramework)-android'
 
   - powershell: dotnet publish src/SamplesApp/SamplesApp/SamplesApp.csproj -c Release -r android-x64 -f $(netCurrentTargetFramework)-android -p:UnoTargetFrameworkOverride=$(netCurrentTargetFramework)-android -p:ApplicationId=uno.platform.samplesapp.skia.nativeaot -p:SkiaPublishAot=true -p:SkiaSharpVersion=4.156.1 /bl:$(build.artifactstagingdirectory)/logs/build-skia-android-nativeaot.binlog
-    displayName: Build Android+NativeAOT Skia Head
+    displayName: Build Android (NativeAOT) Skia Head
 
   - script: >
       rm -Rf src/SamplesApp/SamplesApp/obj
@@ -53,7 +53,7 @@ jobs:
     displayName: 'Set Android NativeAOT Artifact Name'
 
   - task: PublishPipelineArtifact@1
-    displayName: 'Publish Android+NativeAOT Binaries'
+    displayName: 'Publish Android (NativeAOT) Binaries'
     retryCountOnTaskFailure: 3
     inputs:
       targetPath: $(build.artifactstagingdirectory)/android-nativeaot

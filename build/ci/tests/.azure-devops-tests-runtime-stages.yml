@@ -117,7 +117,7 @@ stages:
       condition: "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))"
 
 - stage: runtime_tests_skia_android_nativeaot
-  displayName: Tests - Android+NativeAOT
+  displayName: Tests - Android (NativeAOT)
   dependsOn:
     - Setup
 
