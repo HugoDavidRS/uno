@@ -7,7 +7,7 @@ parameters:
   poolName: ''
   XAML_FLAVOR_BUILD: ''
   jobName: 'Skia_Tests_Build_iOS'
-  # Builds the app with NativeAOT instead of CoreCLR + ReadyToRun.
+  # Compiles the whole app ahead of time with NativeAOT instead of ReadyToRun.
   nativeAot: false
   artifactName: 'samplesapp-ios-skia'
   # Overrides the job's run condition, e.g. to skip the build on pull requests that run no test from it.
