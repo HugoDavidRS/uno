@@ -81,8 +81,9 @@ public partial struct CornerRadius : IEquatable<CornerRadius>
 	// diagnostic-only paths where the boxing does not matter.
 #pragma warning disable UnoInternal0002
 	/// <inheritdoc />
+	/// <remarks>Like WinUI: TopLeft,TopRight,BottomRight,BottomLeft with the invariant culture.</remarks>
 	public override string ToString()
-		=> "TopLeft: {0}, TopRight: {1}, BottomRight: {2}, BottomLeft: {3}".InvariantCultureFormat(TopLeft, TopRight, BottomRight, BottomLeft);
+		=> string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3}", TopLeft, TopRight, BottomRight, BottomLeft);
 
 	internal string ToStringCompact()
 		=> string.Format(CultureInfo.InvariantCulture, "[CornerRadius: {0}-{1}-{2}-{3}]", TopLeft, TopRight, BottomRight, BottomLeft);

@@ -285,7 +285,8 @@ namespace Microsoft.UI.Xaml
 				case DurationType.Forever:
 					return __forever;
 				case DurationType.TimeSpan:
-					return this.TimeSpan.ToXamlString(CultureInfo.InvariantCulture);
+					// Like WinUI: the constant ("c") TimeSpan format, e.g. 00:00:01.5000000.
+					return this.TimeSpan.ToString();
 				default:
 					// Should never happen
 					throw new NotSupportedException("This Duration type is not supported.");

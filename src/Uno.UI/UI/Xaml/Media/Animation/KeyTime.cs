@@ -58,7 +58,8 @@ namespace Microsoft.UI.Xaml.Media.Animation
 			=> keytime1.TimeSpan >= keytime2.TimeSpan;
 		#endregion
 
+		// Like WinUI: the constant ("c") TimeSpan format, e.g. 00:00:01.5000000.
 		public override string ToString()
-			=> TimeSpan.ToXamlString(CultureInfo.InvariantCulture);
+			=> TimeSpan.ToString();
 	}
 }

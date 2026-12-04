@@ -142,13 +142,13 @@ namespace Microsoft.UI.Xaml
 
 		internal readonly string ToDisplayString() => $"GridLength({this})";
 
+		// Like WinUI: the full value with the invariant culture, no unit for pixels, and "1*" rather than "*".
 		public override string ToString() =>
 			GridUnitType switch
 			{
 				GridUnitType.Auto => "Auto",
-				GridUnitType.Pixel => $"{Value:f1}px",
-				GridUnitType.Star when Value == 1.0 => "*",
-				GridUnitType.Star => $"{Value:f1}*",
+				GridUnitType.Pixel => Value.ToString(CultureInfo.InvariantCulture),
+				GridUnitType.Star => Value.ToString(CultureInfo.InvariantCulture) + "*",
 				_ => "invalid"
 			};
 	}

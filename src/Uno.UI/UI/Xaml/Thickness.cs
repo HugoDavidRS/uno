@@ -79,7 +79,8 @@ public partial struct Thickness : IEquatable<Thickness>
 #pragma warning disable UnoInternal0002
 	public override string ToString()
 	{
-		return string.Format(CultureInfo.InvariantCulture, "[Thickness: {0}-{1}-{2}-{3}]", Left, Top, Right, Bottom);
+		// Like WinUI: Left,Top,Right,Bottom with the invariant culture.
+		return string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3}", Left, Top, Right, Bottom);
 	}
 #pragma warning restore UnoInternal0002
 
