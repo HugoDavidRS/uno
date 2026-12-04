@@ -1401,6 +1401,22 @@ namespace Uno.UI.RuntimeTests.Tests.Windows_UI_Xaml
 			Assert.AreEqual(2, clickCount);
 		}
 
+		[TestMethod]
+		[RunsOnUIThread]
+		[GitHubWorkItem("https://github.com/unoplatform/uno/issues/27064")]
+		public void When_GetElementChildVisual_Then_Returns_The_Visual_Set()
+		{
+			var host = new Border();
+			Assert.IsNull(ElementCompositionPreview.GetElementChildVisual(host));
+
+			var child = ElementCompositionPreview.GetElementVisual(host).Compositor.CreateSpriteVisual();
+			ElementCompositionPreview.SetElementChildVisual(host, child);
+			Assert.AreSame(child, ElementCompositionPreview.GetElementChildVisual(host));
+
+			ElementCompositionPreview.SetElementChildVisual(host, null);
+			Assert.IsNull(ElementCompositionPreview.GetElementChildVisual(host));
+		}
+
 #if WINAPPSDK // Translation in Uno not matching WinUI.
 		[TestMethod]
 		[RunsOnUIThread]

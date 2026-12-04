@@ -47,6 +47,22 @@ public partial class ElementCompositionPreview
 	}
 
 	/// <summary>
+	/// Retrieves the Microsoft.UI.Composition.Visual previously set by a call to SetElementChildVisual.
+	/// </summary>
+	/// <param name="element">The element to retrieve the child Visual from.</param>
+	/// <returns>The Visual set by SetElementChildVisual, or <c>null</c> if none was set.</returns>
+	public static Visual? GetElementChildVisual(UIElement element)
+	{
+#if __SKIA__
+		return element.Visual.Children.FirstOrDefault(v => v.Comment == ChildVisualName) is Composition.ContainerVisual cv
+			? cv.Children.FirstOrDefault()
+			: null;
+#else
+		return null;
+#endif
+	}
+
+	/// <summary>
 	/// Sets a custom Microsoft.UI.Composition.Visual as the last child of the element's visual tree.
 	/// </summary>
 	/// <param name="element">The element to add the child Visual to.</param>
