@@ -250,5 +250,33 @@ namespace Uno.UI.Tests.Foundation
 			Assert.AreEqual(new Rect(1, 2, 9, 4), Microsoft.UI.Xaml.RectHelper.Union(new Rect(1, 2, 3, 4), new Point(10, 3)));
 			Assert.AreEqual(new Rect(5, 6, 0, 0), Microsoft.UI.Xaml.RectHelper.Union(Rect.Empty, new Point(5, 6)));
 		}
+
+		[TestMethod]
+		public void When_Union_With_Infinite_Rect()
+		{
+			var infinite = new Rect(double.NegativeInfinity, double.NegativeInfinity, double.PositiveInfinity, double.PositiveInfinity);
+			var normal = new Rect(1, 2, 3, 4);
+			var expected = infinite;
+
+			var sut = infinite;
+			sut.Union(normal);
+			Assert.AreEqual(expected, sut);
+
+			sut = normal;
+			sut.Union(infinite);
+			Assert.AreEqual(expected, sut);
+
+			Assert.AreEqual(expected, Microsoft.UI.Xaml.RectHelper.Union(normal, infinite));
+			Assert.AreEqual(expected, Microsoft.UI.Xaml.RectHelper.Union(infinite, new Point(5, 6)));
+		}
+
+		[TestMethod]
+		public void When_Empty_Right_And_Bottom()
+		{
+			Assert.AreEqual(double.NegativeInfinity, Rect.Empty.Right);
+			Assert.AreEqual(double.NegativeInfinity, Rect.Empty.Bottom);
+			Assert.AreEqual(float.NegativeInfinity, Microsoft.UI.Xaml.RectHelper.GetRight(Rect.Empty));
+			Assert.AreEqual(float.NegativeInfinity, Microsoft.UI.Xaml.RectHelper.GetBottom(Rect.Empty));
+		}
 	}
 }
