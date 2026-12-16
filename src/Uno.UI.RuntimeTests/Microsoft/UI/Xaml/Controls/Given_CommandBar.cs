@@ -308,6 +308,52 @@ namespace Uno.UI.RuntimeTests.Tests.Windows_UI_Xaml_Controls
 			}
 		}
 
+#if HAS_UNO
+		[TestMethod]
+		[GitHubWorkItem("https://github.com/unoplatform/uno/issues/27203")]
+		public async Task When_Focus_In_Overflow_Then_HasFocus()
+		{
+			var primaryButton = new AppBarButton { Label = "PrimaryCommand" };
+			var secondaryButton = new AppBarButton { Label = "SecondaryCommand" };
+			var outsideButton = new Button { Content = "Outside" };
+			var SUT = new CommandBar
+			{
+				PrimaryCommands = { primaryButton },
+				SecondaryCommands = { secondaryButton }
+			};
+
+			await UITestHelper.Load(new StackPanel { Children = { SUT, outsideButton } });
+
+			try
+			{
+				primaryButton.Focus(FocusState.Programmatic);
+				await WindowHelper.WaitForIdle();
+				Assert.IsTrue(SUT.HasFocus(), "Focus on a primary command");
+
+				SUT.IsOpen = true;
+				await WindowHelper.WaitForIdle();
+
+				secondaryButton.Focus(FocusState.Programmatic);
+				await WindowHelper.WaitForIdle();
+				Assert.AreSame(secondaryButton, FocusManager.GetFocusedElement(SUT.XamlRoot));
+				Assert.IsTrue(SUT.HasFocus(), "Focus in the overflow menu");
+
+				SUT.IsOpen = false;
+				await WindowHelper.WaitForIdle();
+
+				outsideButton.Focus(FocusState.Programmatic);
+				await WindowHelper.WaitForIdle();
+				Assert.IsFalse(SUT.HasFocus(), "Focus outside of the bar");
+			}
+			finally
+			{
+				SUT.IsOpen = false;
+				await WindowHelper.WaitForIdle();
+				WindowHelper.WindowContent = null;
+			}
+		}
+#endif
+
 		private static Popup GetOverflowPopup(CommandBar commandBar)
 			=> (Popup)TreeHelper.GetVisualChildByName(commandBar, "OverflowPopup");
 	}
