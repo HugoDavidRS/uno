@@ -1626,23 +1626,9 @@ namespace Microsoft.UI.Xaml.Controls
 
 		//Returns true if the currently focused element
 		//is a child of CommandBar OR lives in m_tpOverflowContentRoot's sub-tree
-		//_Check_return_ HRESULT
-		//CommandBar::HasFocus(_Out_ BOOLEAN * hasFocus)
-		//{
-
-		//	IFCPTR_RETURN(hasFocus);
-		//	*hasFocus = FALSE;
-
-		//	ctl::ComPtr<DependencyObject> focusedElement;
-		//		IFC_RETURN(GetFocusedElement(&focusedElement));
-
-		//	bool containsElement = false;
-		//		IFC_RETURN(ContainsElement(focusedElement.Get(), &containsElement));
-
-		//	*hasFocus = containsElement;
-
-		//	return S_OK;
-		//}
+		internal override bool HasFocus()
+			=> this.GetFocusedElement() is DependencyObject focusedElement
+				&& (focusedElement == this || ContainsElement(focusedElement));
 
 		protected override void UpdateTemplateSettings()
 		{
