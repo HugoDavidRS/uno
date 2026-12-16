@@ -131,9 +131,9 @@ public partial struct Rect : IFormattable
 	public double Left => _x;
 	public double Top => _y;
 
-	// TODO: Do we need any special handling for "this.IsEmpty" case?
-	public double Right => _x + _width;
-	public double Bottom => _y + _height;
+	// Empty has infinite edges whose sum is NaN; WinUI reports -Infinity for its right and bottom.
+	public double Right => IsEmpty ? double.NegativeInfinity : _x + _width;
+	public double Bottom => IsEmpty ? double.NegativeInfinity : _y + _height;
 
 	public bool IsEmpty => Empty.Equals(this);
 
@@ -342,10 +342,18 @@ public partial struct Rect : IFormattable
 		}
 
 		var left = Math.Min(Left, rect.Left);
-		var right = Math.Max(Left + Width, rect.Right);
 		var top = Math.Min(Top, rect.Top);
-		var bottom = Math.Max(Top + Height, rect.Bottom);
-		this = new Rect(left, top, right - left, bottom - top);
+
+		// As in WinUI (RectUtil::Union), an infinite size stays infinite: an infinite left edge
+		// plus an infinite width would otherwise give a NaN right edge, and so a NaN size.
+		var width = double.IsPositiveInfinity(Width) || double.IsPositiveInfinity(rect.Width)
+			? double.PositiveInfinity
+			: Math.Max(Math.Max(Right, rect.Right) - left, 0);
+		var height = double.IsPositiveInfinity(Height) || double.IsPositiveInfinity(rect.Height)
+			? double.PositiveInfinity
+			: Math.Max(Math.Max(Bottom, rect.Bottom) - top, 0);
+
+		this = new Rect(left, top, width, height);
 	}
 
 	public override int GetHashCode() => X.GetHashCode() ^ Y.GetHashCode() ^ Width.GetHashCode() ^ Height.GetHashCode();
